@@ -189,6 +189,16 @@ button.add:active{transform:translateY(1px)}
 .place-card .name{font-size:.88rem;line-height:1.35;word-break:keep-all}
 .place-card .addr{font-size:.72rem;color:var(--ink-soft);line-height:1.4;word-break:keep-all}
 .place-card .who{font-size:.68rem;color:var(--ink-soft);line-height:1.4;border-top:1px dashed var(--line);padding-top:4px;margin-top:4px;word-break:keep-all}
+.place-card.has-map{cursor:pointer;transition:border-color .12s ease,box-shadow .12s ease,transform .12s ease}
+.place-card.has-map:hover{border-color:#9ec9e6;box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.place-card.has-map:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.place-card .map-link{
+  justify-self:start;margin-top:6px;padding:2px 8px;border-radius:999px;text-decoration:none;
+  font-size:.7rem;font-weight:700;color:var(--blue);background:var(--blue-soft);line-height:1.5;white-space:nowrap;
+}
+.place-card .map-link:hover{background:#d5e9f7}
+html[data-theme="dark"] .place-card .map-link:hover{background:#25384b}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .place-card .map-link:hover{background:#25384b}}
 .place-card .edit{
   position:absolute;right:6px;bottom:6px;border:1px solid var(--panel-edge);background:var(--panel);
   color:var(--ink-soft);border-radius:8px;padding:3px 8px;font:inherit;font-size:.7rem;cursor:pointer;display:none;
@@ -410,6 +420,7 @@ footer b{color:var(--navy)}
         <li><span class="when">2025.08</span><span>회원 워크숍 — 농업인교육관, 회원·시민 15명</span></li>
         <li><span class="when">2025.12</span><span>구산2호점 설치(12월 16일)와 개소식(12월 23일) — 주민참여예산 사업</span></li>
         <li><span class="when">2026.03</span><span>정기총회</span></li>
+        <li><span class="when">2026.12</span><span>화목점 설치</span></li>
       </ul>
     </section>
 
@@ -479,7 +490,7 @@ footer b{color:var(--navy)}
     {id:"yulha1", bub:"율하1", name:"허니라니 앞", addr:"율하2로222번길 30", who:"허니라니 · 2022년 11월", town:"율하동"},
     {id:"jangyu", bub:"장유", name:"율하2 LH아파트 1단지 주거행복지원센터 앞", addr:"율하5로 48 (장유동)", who:"2023년 8월", town:"장유동"},
     {id:"samun", bub:"삼문", name:"쉴가인 센터 앞", addr:"삼문로 62", who:"쉴가인사회적협동조합 · 2020년 2월", town:"삼문동"},
-    {id:"hwamok", bub:"화목", name:"유리네한식뷔페 앞", addr:"칠산로335번길 2", who:"", town:"화목동"},
+    {id:"hwamok", bub:"화목", name:"유리네한식뷔페 앞", addr:"칠산로335번길 2", who:"2026년 12월", town:"화목동"},
     {id:"gusan2", bub:"구산2", name:"구산1주공 관리사무소 앞", addr:"가락로 222", who:"구산주공1단지 주거행복지원센터 · 2025년 12월", town:"구산동"}
   ];
 
@@ -678,6 +689,23 @@ footer b{color:var(--navy)}
   function getNotes(){ return S.online ? (S.notes || []) : localNotes(); }
   function getNotice(){ return S.online ? S.notice : (localStorage.getItem(NOTICE) || ""); }
 
+  /* ── 지도로 보기 ─────────────────────────────────────────── */
+  /* 주소를 '경남 김해시 OO로 00'으로 만들어 네이버 지도 검색을 연다.
+     주소가 없으면 지점 이름으로 찾는다. */
+  function mapQuery(p){
+    var addr = trim(p.addr).replace(/\s*\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    return addr ? ("경남 김해시 " + addr) : trim(p.name);
+  }
+  function mapUrl(p){
+    return "https://map.naver.com/p/search/" + encodeURIComponent(mapQuery(p));
+  }
+  function openMap(p){
+    var url = mapUrl(p);
+    if (!url) return;
+    var w = window.open(url, "_blank");
+    if (w){ try { w.opener = null; } catch(e){} }
+  }
+
   /* ── 그리기 ──────────────────────────────────────────────── */
   function renderPlaces(){
     var places = getPlaces();
@@ -712,9 +740,31 @@ footer b{color:var(--navy)}
         card.appendChild(who);
       }
 
+      /* 지도 보기 — 카드 전체를 눌러도 열리고, 아래 배지도 같은 곳으로 간다 */
+      var link = document.createElement("a");
+      link.className = "map-link";
+      link.href = mapUrl(p);
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = "📍 지도";
+      link.setAttribute("aria-label", (p.bub || p.name) + " 위치를 네이버 지도에서 보기");
+      link.addEventListener("click", function(e){ e.stopPropagation(); });
+      card.appendChild(link);
+
+      card.classList.add("has-map");
+      if (!isAdmin()){
+        card.setAttribute("role", "link");
+        card.tabIndex = 0;
+        card.setAttribute("aria-label", (p.bub || p.name) + " — 네이버 지도에서 보기");
+        card.addEventListener("click", function(){ openMap(p); });
+        card.addEventListener("keydown", function(e){
+          if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openMap(p); }
+        });
+      }
+
       var btn = document.createElement("button");
       btn.type = "button"; btn.className = "edit"; btn.textContent = "수정";
-      btn.addEventListener("click", function(){ openEditor(p); });
+      btn.addEventListener("click", function(e){ e.stopPropagation(); openEditor(p); });
       card.appendChild(btn);
 
       routeEl.appendChild(card);

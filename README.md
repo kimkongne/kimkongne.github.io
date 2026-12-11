@@ -3,7 +3,8 @@
 김해공유냉장고네트워크 소개용 공개 웹앱입니다. 누구나 주소만 열면 지점 안내·나눔 품목·기부 현황·오늘의 나눔 쪽지를 볼 수 있고,
 비밀번호를 아는 운영진만 관리자 모드에서 공지·지점·쪽지를 고칠 수 있습니다. 고친 내용은 구글 시트에 저장되어 모든 방문자에게 똑같이 보입니다.
 
-- 공개 주소: https://tkboy0903.github.io/gimhae-shared-fridge/
+- 공개 주소: https://kimkongne.github.io/ (저장소: https://github.com/kimkongne/kimkongne.github.io)
+- 이전 주소(그대로 유지): https://tkboy0903.github.io/gimhae-shared-fridge/
 - 저장소(구글 시트): [김해공유냉장고_웹앱_데이터](https://docs.google.com/spreadsheets/d/1NrNJT3kclb-nuorrG1ivr4xiS0eFQNJXO_Nk6iFw1gQ/edit)
 - 백엔드(Apps Script 웹앱): `김해공유냉장고 웹앱 API` — https://script.google.com/home/projects/1txkFyZynQn9E1OtmWV2dExaZ8v0hlktNCoRaD7GHQZhJXiDjHr8dNp1A/edit
 

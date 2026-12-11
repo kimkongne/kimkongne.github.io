@@ -5,6 +5,7 @@
 
 - 공개 주소: https://tkboy0903.github.io/gimhae-shared-fridge/
 - 저장소(구글 시트): [김해공유냉장고_웹앱_데이터](https://docs.google.com/spreadsheets/d/1NrNJT3kclb-nuorrG1ivr4xiS0eFQNJXO_Nk6iFw1gQ/edit)
+- 백엔드(Apps Script 웹앱): `김해공유냉장고 웹앱 API` — https://script.google.com/home/projects/1txkFyZynQn9E1OtmWV2dExaZ8v0hlktNCoRaD7GHQZhJXiDjHr8dNp1A/edit
 
 ## 구성
 
@@ -24,7 +25,7 @@
 ## 관리자 모드
 
 1. 맨 위 로고를 1초 안에 다섯 번 톡톡 칩니다.
-2. 처음이면 쓸 비밀번호(4자리 이상)를 두 번 입력해 정합니다.
+2. 처음이면 쓸 비밀번호(4자리 이상 숫자)를 두 번 입력해 정합니다.
 3. 관리자 막대에서 공지 저장, 지점 추가·수정·삭제, 쪽지 붙이기·지우기, 비밀번호 변경을 합니다.
 4. '나가기'를 누르면 다시 읽기 전용 화면이 됩니다.
 
@@ -32,16 +33,17 @@
 
 ## 준비 상태
 
-- `index.html`의 `APPS_SCRIPT_URL` 값이 채워져 있어야 관리자 수정이 모든 방문자에게 반영됩니다.
-- 값이 비어 있으면 기본 지점 데이터와 그 브라우저의 저장소만 사용합니다(방문자마다 내용이 따로 놀게 됨).
+- 시트, Apps Script 웹앱, GitHub Pages까지 모두 연결되어 있어 관리자 수정이 모든 방문자에게 그대로 보입니다.
+- 웹앱 API 주소: `https://script.google.com/macros/s/AKfycbwPXC7PWWDBYYBJBqPcfvmJM0ZuK15y-JcrDJ6_eCwSHH2SMJg77_u3ddUo0gUjt981/exec`
+- `apps-script/Code.gs`를 고쳤을 때는 Apps Script 편집기에서 저장한 뒤 **배포 → 배포 관리 → 수정(연필) → 버전 '새 버전' → 배포**를 눌러야 실제 주소에 반영됩니다.
+- `index.html`의 `APPS_SCRIPT_URL` 값이 비어 있으면 기본 지점 데이터와 그 브라우저의 저장소만 사용합니다(방문자마다 내용이 따로 놀게 됨).
 
-### Apps Script 배포 순서
+### 처음부터 다시 배포해야 할 때
 
-1. [Apps Script](https://script.google.com) → 새 프로젝트 → 이름을 `김해공유냉장고 웹앱`으로
+1. [Apps Script](https://script.google.com) → 새 프로젝트 → 이름을 `김해공유냉장고 웹앱 API`로
 2. `apps-script/Code.gs` 내용을 붙여 넣고 저장
-3. 프로젝트 설정 → 'appsscript.json 매니페스트 파일 표시'를 켜고 `appsscript.json` 내용도 붙여 넣기
-4. 배포 → 새 배포 → 유형 `웹앱` / 실행 대상 `나` / 액세스 권한 `모든 사용자`
-5. 나오는 `https://script.google.com/macros/s/.../exec` 주소를 `index.html`의 `var APPS_SCRIPT_URL = "";` 안에 넣고 이 저장소에 다시 올리기
+3. 배포 → 새 배포 → 유형 `웹앱` / 실행 대상 `나` / 액세스 권한 `모든 사용자`
+4. 나오는 `https://script.google.com/macros/s/.../exec` 주소를 `index.html`의 `APPS_SCRIPT_URL` 값에 넣고 이 저장소에 다시 올리기
 
 ## 문의
 

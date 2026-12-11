@@ -711,7 +711,8 @@ footer b{color:var(--navy)}
   $("logo").addEventListener("click", function(){
     if (isAdmin()) return;
     var now = Date.now();
-    taps = (now - lastTap < 700) ? taps + 1 : 1;
+    /* 다섯 번을 잇달아 톡톡 — 손이 느려도 되도록 탭 간격을 넉넉히 둔다 */
+    taps = (now - lastTap < 2000) ? taps + 1 : 1;
     lastTap = now;
     if (taps >= 5){
       taps = 0;

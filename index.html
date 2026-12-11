@@ -61,6 +61,17 @@ body{
   cursor:default;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
 }
 @media (min-width:900px){.topbar img{height:52px;max-width:340px}}
+/* 로고 PNG는 투명 배경의 네이비 글자라 어두운 화면에서는 밝은 판 위에 올린다 */
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) .topbar img{background:#fff;border-radius:10px;padding:4px 9px;height:48px}
+}
+html[data-theme="dark"] .topbar img{background:#fff;border-radius:10px;padding:4px 9px;height:48px}
+@media (min-width:900px){
+  @media (prefers-color-scheme: dark){
+    html:not([data-theme="light"]) .topbar img{height:60px}
+  }
+  html[data-theme="dark"] .topbar img{height:60px}
+}
 .topbar .side{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--navy);font-size:.72rem;font-weight:700;white-space:nowrap}
 .badge.soft{background:var(--orange-soft);color:var(--warn)}
